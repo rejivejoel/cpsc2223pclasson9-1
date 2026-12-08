@@ -14,62 +14,81 @@ FOODS = {"bagel": 3.25, "croissant": 3.75}
 def show_menu():
     """Print DRINKS and FOODS, then use choice() to announce a random
     food special."""
-    print("\\nCampus Café Menu")
-    print("------------------------------")
-    print("Drinks:")
+    print("===== CAMPUS CAFÉ MENU =====")
+    print("Drinks (small / +$0.50 medium / +$1.00 large):")
+
     for name, price in DRINKS.items():
-        print(f"{name.title():<22} ${price:>5.2f}")
-    print("\\nFoods:")
+        print(f"  {name.title():<15} $ {price:.2f}")
+
+    print("Food:")
+
     for name, price in FOODS.items():
-        print(f"{name.title():<22} ${price:>5.2f}")
-    special = choice(list(FOODS.keys()))
-    print(f"\\nToday's food special is {special.title()}!")
+        print(f"  {name.title():<15} $ {price:.2f}")
+
+    print(f"\nToday's random special pick: {choice(list(FOODS)).title()}!")
 
 
 def ask_size():
     """Keep asking until the answer is a key in Drink.SIZE_UPCHARGE."""
     while True:
-        size = input("Choose a size (small, medium, large): ").lower().strip()
+        size = input("  Size (small/medium/large): ").lower().strip()
+
         if size in Drink.SIZE_UPCHARGE:
             return size
-        print("Please choose small, medium, or large.")
+
+        print("  Please choose small, medium, or large.")
 
 
 def ask_quantity():
     """Keep asking until they type a whole number 0–20; return it."""
     while True:
         try:
-            quantity = int(input("How many would you like? "))
-            if 0 <= quantity <= 20:
-                return quantity
-            print("Please enter a whole number from 0 to 20.")
+            qty = int(input("  How many? "))
+
+            if 0 <= qty <= 20:
+                return qty
+
+            print("  Please enter a number from 0 to 20.")
+
         except ValueError:
-            print("Please enter a valid whole number.")
+            print("  Please enter a whole number.")
 
 
 def main():
     # TODO 5: show the menu; ask first name, last name, and student status;
     #         create a Customer and an Order.
     show_menu()
-    first = input("First name: ").strip()
-    last = input("Last name: ").strip()
-    student_answer = input("Are you a student? (yes/no): ").lower().strip()
-    customer = Customer(first, last, student_answer in ("yes", "y"))
+
+    print()
+
+    first = input("First name: ")
+    last = input("Last name: ")
+    student = input("Are you a student? (yes/no): ").lower().strip()
+
+    customer = Customer(first, last, student == "yes")
     order = Order(customer)
+
     # TODO 6: ordering loop. If the name is in DRINKS make a Drink (ask the
     #         size); elif in FOODS make a MenuItem; else print sorry and
     #         continue. Then order.add_item(item, ask_quantity()).
     while True:
-        name = input("\\nWhat would you like to order? (type 'done' to finish): ").lower().strip()
+        name = input("\nWhat would you like? (type 'done' to finish): ").lower().strip()
+
         if name == "done":
             break
+
         if name in DRINKS:
             item = Drink(name, DRINKS[name], ask_size())
+
         elif name in FOODS:
-            item = MenuItem(name, FOODS[name], category="food")
+            item = MenuItem(name, FOODS[name])
+
         else:
-            print("Sorry, that item is not on the menu.")
+            print("Sorry, we don't have that item.")
             continue
+
+        order.add_item(item, ask_quantity())
+
     # TODO 7: if the order is empty, print a message and return.
     #         Otherwise print order.receipt(), add loyalty points for the
     #         total, and print the customer's new point balance.
@@ -79,8 +98,10 @@ def main():
 
     print()
     print(order.receipt())
+
     customer.add_points(order.total())
-    print(f"\\n{customer.full_name()}, your new loyalty point balance is {customer.loyalty_points}.")
+
+    print(f"\n{customer.full_name()} now has {customer.loyalty_points} loyalty points.")
 
 
 main()
