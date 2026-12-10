@@ -1,0 +1,29 @@
+[
+    {
+        "customer": "Ada Lovelace",
+        "items": [
+            {
+                "name": "latte",
+                "qty": 2,
+                "each": 5.75
+            },
+            {
+                "name": "breakfast burrito",
+                "qty": 1,
+                "each": 6.5
+            }
+        ],
+        "total": 19.67
+    },
+    {
+        "customer": "Ada Lovelace",
+        "items": [
+            {
+                "name": "bagel",
+                "qty": 1,
+                "each": 3.25
+            }
+        ],
+        "total": 3.55
+    }
+]
